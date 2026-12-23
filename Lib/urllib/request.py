@@ -2216,9 +2216,21 @@ def _proxy_bypass_winreg_override(host, override):
         if test == '<local>':
             if '.' not in host:
                 return True
-        elif fnmatch(host, test):
+        elif fnmatch(_strip_ipv6_brackets(host), _strip_ipv6_brackets(test)):
             return True
     return False
+
+
+def _strip_ipv6_brackets(address):
+    """Return an IPv6 literal such as "[::1]" or "[::1]:80" without the
+    brackets and port, so that it is not matched as a character class.
+    Return other values unchanged.
+    """
+    if address.startswith('['):
+        address, sep, _ = address[1:].partition(']')
+        if not sep:
+            return '[' + address
+    return address
 
 
 if sys.platform == 'darwin':
