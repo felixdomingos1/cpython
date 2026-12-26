@@ -1963,10 +1963,11 @@ class HandlerTests(unittest.TestCase):
         # which usually have no dots, except for the loopback address.
         proxy_bypass = _proxy_bypass_winreg_override
         for host in ("[2001:db8::1]", "[2001:db8::1]:8080", "[fe80::1]",
-                     "[::ffff:192.0.2.1]", "[invalid]"):
+                     "[::ffff:192.0.2.1]", "[invalid]", "2001:db8::1"):
             with self.subTest(host=host):
                 self.assertFalse(proxy_bypass(host, "<local>"))
-        for host in ("[::1]", "[::1]:8080", "[0:0:0:0:0:0:0:1]"):
+        for host in ("[::1]", "[::1]:8080", "[0:0:0:0:0:0:0:1]", "::1",
+                     "[::ffff:127.0.0.1]"):
             with self.subTest(host=host):
                 self.assertTrue(proxy_bypass(host, "<local>"))
 

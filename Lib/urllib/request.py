@@ -2208,6 +2208,9 @@ def _proxy_bypass_winreg_override(host, override):
     """
     from fnmatch import fnmatch
 
+    if host.count(':') > 1 and not host.startswith('['):
+        # Bare IPv6 address: do not take its last group as a port.
+        host = f'[{host}]'
     host, _ = _splitport(host)
     proxy_override = override.split(';')
     for test in proxy_override:
