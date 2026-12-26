@@ -2227,9 +2227,9 @@ def _strip_ipv6_brackets(address):
     Return other values unchanged.
     """
     if address.startswith('['):
-        address, sep, _ = address[1:].partition(']')
-        if not sep:
-            return '[' + address
+        literal, sep, _ = address[1:].partition(']')
+        if sep and ':' in literal:
+            return literal
     return address
 
 
